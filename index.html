@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hongtao Xie</title>
-  <meta name="description" content="Hongtao Xie — Sc.M. ECE student at Brown. Humanoid–object interaction, 3D vision, and vision-language models. Open to research collaboration.">
+  <meta name="description" content="Hongtao Xie — Sc.M. ECE student at Brown working toward robots that see, understand, and interact with the physical world: 3D/4D Gaussian Splatting, world models, and humanoid–object interaction. Seeking PhD positions for Fall 2028.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
       <a href="#news">News</a>
       <a href="#education">Education</a>
       <a href="assets/Hongtao_Xie_CV.pdf" target="_blank" rel="noopener">CV</a>
-      <a class="nav-cta" href="#collab">Collaborate</a>
+      <a class="nav-cta" href="#collab">PhD 2028</a>
     </div>
   </nav>
 
@@ -32,14 +32,15 @@
         <h1>Hongtao Xie</h1>
         <p class="role">Sc.M. student, Electrical &amp; Computer Engineering · Brown University</p>
         <p class="bio">
-          I'm interested in how machines go <b>from seeing to moving</b>: understanding
-          the visual world, and turning language into motion that is physically grounded.
-          I've worked on 3D scene representations (Gaussian Splatting) and text-driven
-          human–object interaction. Right now I'm working on <b>humanoid–object interaction
-          in physics simulation</b> with Northeastern University, and on
-          vision-language models for medical imaging with Columbia University.
+          I want to build robots that <b>see, understand, and interact with</b> the physical
+          world. My work follows that arc: reconstructing 3D/4D scenes with Gaussian Splatting
+          (<i>seeing</i>), learning latent representations and world models of how the world
+          behaves (<i>understanding</i>), and generating physically executable humanoid–object
+          interaction from language (<i>interacting</i>). Right now I'm focused on
+          <b>text-driven humanoid–object interaction in physics simulation</b> with
+          Prof. Huaizu Jiang's group at Northeastern University.
         </p>
-        <a class="status" href="#collab"><span class="dot"></span>Open to research collaboration</a>
+        <a class="status" href="#collab"><span class="dot"></span>Seeking PhD positions · Fall 2028</a>
         <div class="links">
           <a class="btn btn-solid js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu">Email</a>
           <a class="btn" href="assets/Hongtao_Xie_CV.pdf" target="_blank" rel="noopener">CV</a>
@@ -56,37 +57,42 @@
     <!-- ============ RESEARCH ============ -->
     <section id="research" class="block">
       <h2>Research</h2>
-      <ul class="chips">
-        <li>3D / 4D vision &amp; Gaussian Splatting</li>
-        <li>Humanoid motion &amp; control</li>
-        <li>Diffusion models</li>
-        <li>LLMs &amp; vision-language models</li>
-        <li>Representation learning</li>
-        <li>Self-supervised learning</li>
-      </ul>
+      <p class="arc-intro">One question ties my work together: <b>how can a robot see, understand, and act in the physical world?</b></p>
+      <ol class="arc">
+        <li class="arc-step">
+          <span class="arc-num">01</span>
+          <h3>See the world</h3>
+          <p>3D / 4D scene reconstruction with Gaussian Splatting, dynamic scenes, human pose.</p>
+          <p class="arc-work">SCGC (VRCAI 2025) · Monocular 4D reconstruction</p>
+        </li>
+        <li class="arc-step">
+          <span class="arc-num">02</span>
+          <h3>Understand the world</h3>
+          <p>Latent representations, world models, and self-supervised learning: models that capture how the world behaves, not just how it looks.</p>
+          <p class="arc-work">Exploring: world models &amp; latent dynamics · Contrastive representation learning</p>
+        </li>
+        <li class="arc-step arc-current">
+          <span class="arc-num">03</span>
+          <h3>Interact with the world</h3>
+          <p>Humanoid–object interaction from language, in kinematics and in physics.</p>
+          <p class="arc-work">T2HOI (current focus) · RetHOI</p>
+        </li>
+      </ol>
 
-      <div class="now-grid">
-        <article class="card card-now">
-          <div class="card-top"><span class="tag tag-now">Current</span><span class="when">Nov 2026 –</span></div>
-          <h3>Text-driven humanoid–object interaction</h3>
-          <p class="with">with Prof. Huaizu Jiang's group and Zichong Meng, Northeastern University</p>
-          <p>Teaching a simulated humanoid robot with dexterous hands to interact with
-            objects from language, so that the generated motion can actually be executed
-            in physics, not just look plausible.</p>
-        </article>
-        <article class="card card-now">
-          <div class="card-top"><span class="tag tag-now">Current</span><span class="when">Oct 2026 –</span></div>
-          <h3>Vision-language models for medical imaging</h3>
-          <p class="with">with Dr. Jiaxi Yang, Columbia University</p>
-          <p>Looking at how to make the answers of vision-language models in the medical
-            domain more reliable.</p>
-        </article>
-      </div>
+      <article class="card card-now">
+        <div class="card-top"><span class="tag tag-now">Current focus · Interact</span><span class="when">Nov 2026 –</span></div>
+        <h3>T2HOI: text-driven humanoid–object interaction in physics</h3>
+        <p class="with">with Prof. Huaizu Jiang's group and Zichong Meng, Northeastern University</p>
+        <p>Teaching a simulated humanoid robot with dexterous hands to interact with objects
+          from language, so that the generated motion can actually be executed in physics,
+          not just look plausible. The project has made substantial progress and is now
+          scaling toward a single general model across many kinds of interaction.</p>
+      </article>
 
-      <div class="cards">
+      <div class="cards cards-two">
         <article class="card">
           <video class="card-media" src="assets/rethoi.mp4" poster="assets/rethoi.jpg" autoplay muted loop playsinline aria-label="RetHOI samples: generated humans interacting with objects"></video>
-          <div class="card-top"><span class="tag">Thesis</span><span class="when">2025</span></div>
+          <div class="card-top"><span class="tag">Interact · Thesis</span><span class="when">2025</span></div>
           <h3>RetHOI</h3>
           <p class="with">Text-driven 3D human–object interaction synthesis</p>
           <p>Parallel RetNet branches with bidirectional cross-retention between human and
@@ -96,22 +102,12 @@
 
         <article class="card">
           <img class="card-media fit" src="assets/scgc.jpg" alt="SCGC pipeline overview" loading="lazy">
-          <div class="card-top"><span class="tag">VRCAI 2025</span><span class="when">2024–25</span></div>
+          <div class="card-top"><span class="tag">See · VRCAI 2025</span><span class="when">2024–25</span></div>
           <h3>SCGC</h3>
           <p class="with">Sparse control-guided Gaussian Splatting</p>
           <p>Sparse control points refined by a small Transformer give Scaffold-GS explicit
             structure, with dual-level contrastive learning for multi-view consistency.</p>
           <a class="more" href="https://github.com/Eric031212/SCGC" target="_blank" rel="noopener">Code →</a>
-        </article>
-
-        <article class="card">
-          <img class="card-media fit" src="assets/mambaguard.jpg" alt="MambaGuard-MOO architecture overview" loading="lazy">
-          <div class="card-top"><span class="tag">BigData-W 2025</span><span class="when">2025</span></div>
-          <h3>MambaGuard-MOO</h3>
-          <p class="with">Multi-objective safe drug recommendation</p>
-          <p>A state-space model over longitudinal patient records, with drug–drug interaction
-            constraints and contrastive drug embeddings.</p>
-          <a class="more" href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code →</a>
         </article>
       </div>
 
@@ -124,6 +120,28 @@
           <li>Sign-language video-to-text · Chest X-ray report generation, 2024</li>
         </ul>
       </details>
+
+      <h3 class="sub">Other work</h3>
+      <div class="cards cards-two">
+        <article class="card">
+          <div class="card-top"><span class="tag">Completed · under submission</span><span class="when">2026</span></div>
+          <h3>Prompting medical vision-language models</h3>
+          <p class="with">with Dr. Jiaxi Yang, Columbia University</p>
+          <p>A controlled, training-free study of how prompting strategies affect the
+            reliability of general and medical vision-language models on medical visual
+            question answering.</p>
+        </article>
+
+        <article class="card">
+          <img class="card-media fit" src="assets/mambaguard.jpg" alt="MambaGuard-MOO architecture overview" loading="lazy">
+          <div class="card-top"><span class="tag">BigData-W 2025</span><span class="when">2025</span></div>
+          <h3>MambaGuard-MOO</h3>
+          <p class="with">Multi-objective safe drug recommendation</p>
+          <p>A state-space model over longitudinal patient records, with drug–drug interaction
+            constraints and contrastive drug embeddings.</p>
+          <a class="more" href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code →</a>
+        </article>
+      </div>
     </section>
 
     <!-- ============ PUBLICATIONS ============ -->
@@ -164,8 +182,8 @@
     <section id="news" class="block">
       <h2>News</h2>
       <ul class="news">
+        <li><time>Nov 2026</time> <span>Wrapped up a study on <b>medical vision-language models</b> with Dr. Jiaxi Yang (Columbia); paper under submission.</span></li>
         <li><time>Nov 2026</time> <span>Started collaborating with <b>Prof. Huaizu Jiang's group at Northeastern University</b> on text-driven humanoid–object interaction.</span></li>
-        <li><time>Oct 2026</time> <span>Started collaborating with <b>Dr. Jiaxi Yang (Columbia University)</b> on vision-language models for medical imaging.</span></li>
         <li><time>Sep 2026</time> <span>Joined <b>Brown University</b> for an Sc.M. in ECE. Hello, Providence!</span></li>
         <li><time>2025</time> <span><b>SCGC</b> accepted to ACM SIGGRAPH VRCAI 2025.</span></li>
         <li><time>2025</time> <span><b>MambaGuard-MOO</b> accepted to the IEEE BigData 2025 healthcare workshop.</span></li>
@@ -190,16 +208,16 @@
     <!-- ============ COLLAB ============ -->
     <section id="collab" class="block">
       <div class="collab">
-        <h2>Let's collaborate</h2>
-        <p>I'm actively looking for <b>research collaborations</b>. If you work on any of these, I'd love to chat:</p>
+        <h2>Looking for a PhD · Fall 2028</h2>
+        <p>I'm applying for <b>PhD positions starting in Fall 2028</b> in robotics and embodied AI.
+          I'd love to hear from groups working on:</p>
         <ul class="wants">
-          <li><b>Vision-language models</b>, especially for medical imaging</li>
-          <li><b>3D vision</b>: Gaussian Splatting, dynamic scenes</li>
-          <li><b>Humanoid motion</b> and human–object interaction, in kinematics or physics</li>
-          <li>Efficient sequence architectures for vision</li>
+          <li><b>Seeing</b>: 3D / 4D reconstruction, Gaussian Splatting, dynamic scenes</li>
+          <li><b>Understanding</b>: world models, latent representations, self-supervised learning</li>
+          <li><b>Interacting</b>: humanoid control and human–object interaction in physics</li>
         </ul>
-        <a class="btn btn-solid btn-big js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu" data-subject="Research collaboration" data-show>hongtao_xie [at] brown.edu</a>
-        <p class="small">Students, PhDs, faculty and industry researchers are all welcome.</p>
+        <a class="btn btn-solid btn-big js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu" data-subject="PhD opportunities (Fall 2028)" data-show>hongtao_xie [at] brown.edu</a>
+        <p class="small">I'm also always happy to collaborate on research in the meantime.</p>
       </div>
     </section>
 
