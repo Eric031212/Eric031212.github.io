@@ -47,3 +47,43 @@ if (layer && !reduceMotion) {
     layer.appendChild(b);
   }
 }
+
+// Projects / Publications tabs. Without JS both panels simply stay visible.
+const tabs = [...document.querySelectorAll(".tab")];
+function selectTab(id, focus) {
+  tabs.forEach((t) => {
+    const on = t.getAttribute("aria-controls") === id;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  });
+}
+if (tabs.length) {
+  document.documentElement.classList.add("js-tabs");
+  selectTab(location.hash === "#pubs" ? "pubs" : "projects");
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t.getAttribute("aria-controls")));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(next.getAttribute("aria-controls"), true);
+    });
+  });
+  // Nav link "Publications" opens that tab and scrolls to the tab bar.
+  document.querySelectorAll('a[data-tab]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    selectTab(a.dataset.tab);
+    document.querySelector(".tabs").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", "#" + a.dataset.tab);
+  }));
+}
+
+// Project filter chips (See / Interact / Other).
+const chips = document.querySelectorAll(".filters .chip");
+chips.forEach((c) => c.addEventListener("click", () => {
+  chips.forEach((x) => { x.classList.toggle("on", x === c); x.setAttribute("aria-pressed", x === c); });
+  document.querySelectorAll(".proj").forEach((p) => {
+    p.hidden = c.dataset.filter !== "all" && p.dataset.cat !== c.dataset.filter;
+  });
+}));

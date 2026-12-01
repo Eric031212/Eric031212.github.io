@@ -16,21 +16,48 @@
     <a class="logo" href="#top">Hongtao Xie</a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     <div class="nav-links" id="nav-links">
+      <a href="#about">About</a>
       <a href="#research">Research</a>
-      <a href="#pubs">Publications</a>
+      <a href="#pubs" data-tab="pubs">Publications</a>
       <a href="#news">News</a>
-      <a href="#education">Education</a>
       <a href="assets/Hongtao_Xie_CV.pdf" target="_blank" rel="noopener">CV</a>
       <a class="nav-cta" href="#collab">PhD 2028</a>
     </div>
   </nav>
 
-  <header class="hero" id="top">
-    <div class="hero-inner">
-      <img class="avatar" src="assets/avatar.webp" alt="Portrait of Hongtao Xie" width="220" height="220">
-      <div class="hero-text">
-        <h1>Hongtao Xie</h1>
-        <p class="role">Sc.M. student, Electrical &amp; Computer Engineering · Brown University</p>
+  <div class="layout" id="top">
+    <!-- ============ PROFILE SIDEBAR ============ -->
+    <aside class="profile">
+      <img class="avatar" src="assets/avatar.webp" alt="Portrait of Hongtao Xie" width="160" height="160">
+      <h1>Hongtao Xie</h1>
+      <p class="role">Sc.M. student, Electrical &amp; Computer Engineering<br>Brown University</p>
+      <a class="status" href="#collab"><span class="dot"></span>Seeking PhD · Fall 2028</a>
+      <div class="links">
+        <a class="btn btn-solid js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu">Email</a>
+        <a class="btn" href="assets/Hongtao_Xie_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=waF7ttYAAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a class="btn" href="https://github.com/Eric031212" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/hongtao-xie-204811407/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://orcid.org/0009-0004-3703-3372" target="_blank" rel="noopener">ORCID</a>
+      </div>
+      <div class="edu edu-side" id="education">
+        <p class="side-label">Education</p>
+        <div class="edu-item">
+          <b>Brown University</b>
+          <span>Sc.M. in Electrical and Computer Engineering</span>
+          <time>2026 – 2028 (expected)</time>
+        </div>
+        <div class="edu-item">
+          <b>Beijing Normal–Hong Kong Baptist University (BNBU)</b>
+          <span>B.S. (Honors) in Computer Science and Technology</span>
+          <time>2022 – 2026</time>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="block">
         <p class="bio">
           I want to build robots that <b>see, understand, and interact with</b> the physical
           world. My work follows that arc: reconstructing 3D/4D scenes with Gaussian Splatting
@@ -40,217 +67,232 @@
           <b>text-driven humanoid–object interaction in physics simulation</b> with
           Prof. Huaizu Jiang's group at Northeastern University.
         </p>
-        <a class="status" href="#collab"><span class="dot"></span>Seeking PhD positions · Fall 2028</a>
-        <div class="links">
-          <a class="btn btn-solid js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu">Email</a>
-          <a class="btn" href="assets/Hongtao_Xie_CV.pdf" target="_blank" rel="noopener">CV</a>
-          <a class="btn" href="https://scholar.google.com/citations?user=waF7ttYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-          <a class="btn" href="https://github.com/Eric031212" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/hongtao-xie-204811407/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://orcid.org/0009-0004-3703-3372" target="_blank" rel="noopener">ORCID</a>
+
+        <ol class="arc" aria-label="Research arc: see, understand, interact">
+          <li class="arc-step">
+            <span class="arc-num">01 · SEE</span>
+            <h3>See the world</h3>
+            <p>3D / 4D scene reconstruction with Gaussian Splatting, dynamic scenes, human pose.</p>
+            <p class="arc-work">SCGC (VRCAI 2025) · Monocular 4D reconstruction</p>
+          </li>
+          <li class="arc-step">
+            <span class="arc-num">02 · UNDERSTAND</span>
+            <h3>Understand the world</h3>
+            <p>Latent representations, world models, and self-supervised learning: how the world behaves, not just how it looks.</p>
+            <p class="arc-work">Exploring: world models &amp; latent dynamics · Contrastive representation learning</p>
+          </li>
+          <li class="arc-step arc-current">
+            <span class="arc-num">03 · INTERACT</span>
+            <h3>Interact with the world</h3>
+            <p>Humanoid–object interaction from language, in kinematics and in physics.</p>
+            <p class="arc-work">T2HOI (current focus) · RetHOI</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ RESEARCH ============ -->
+      <section id="research" class="block">
+        <h2>Research</h2>
+
+        <article class="card card-now">
+          <div class="card-top"><span class="tag tag-now">Current focus · Interact</span><span class="when">Nov 2026 –</span></div>
+          <h3>T2HOI: text-driven humanoid–object interaction in physics</h3>
+          <p class="with">with Prof. Huaizu Jiang's group and Zichong Meng, Northeastern University</p>
+          <p>Teaching a simulated humanoid robot with dexterous hands to interact with objects
+            from language, so that the generated motion can actually be executed in physics,
+            not just look plausible. The project has made substantial progress and is now
+            scaling toward a single general model across many kinds of interaction.</p>
+        </article>
+
+        <div class="tabs" role="tablist" aria-label="Research outputs">
+          <button class="tab" role="tab" id="tab-projects" aria-controls="projects" aria-selected="true">Projects <span class="count">4</span></button>
+          <button class="tab" role="tab" id="tab-pubs" aria-controls="pubs" aria-selected="false" tabindex="-1">Publications <span class="count">2</span></button>
         </div>
-      </div>
-    </div>
-  </header>
 
-  <main>
-    <!-- ============ RESEARCH ============ -->
-    <section id="research" class="block">
-      <h2>Research</h2>
-      <p class="arc-intro">One question ties my work together: <b>how can a robot see, understand, and act in the physical world?</b></p>
-      <ol class="arc">
-        <li class="arc-step">
-          <span class="arc-num">01</span>
-          <h3>See the world</h3>
-          <p>3D / 4D scene reconstruction with Gaussian Splatting, dynamic scenes, human pose.</p>
-          <p class="arc-work">SCGC (VRCAI 2025) · Monocular 4D reconstruction</p>
-        </li>
-        <li class="arc-step">
-          <span class="arc-num">02</span>
-          <h3>Understand the world</h3>
-          <p>Latent representations, world models, and self-supervised learning: models that capture how the world behaves, not just how it looks.</p>
-          <p class="arc-work">Exploring: world models &amp; latent dynamics · Contrastive representation learning</p>
-        </li>
-        <li class="arc-step arc-current">
-          <span class="arc-num">03</span>
-          <h3>Interact with the world</h3>
-          <p>Humanoid–object interaction from language, in kinematics and in physics.</p>
-          <p class="arc-work">T2HOI (current focus) · RetHOI</p>
-        </li>
-      </ol>
-
-      <article class="card card-now">
-        <div class="card-top"><span class="tag tag-now">Current focus · Interact</span><span class="when">Nov 2026 –</span></div>
-        <h3>T2HOI: text-driven humanoid–object interaction in physics</h3>
-        <p class="with">with Prof. Huaizu Jiang's group and Zichong Meng, Northeastern University</p>
-        <p>Teaching a simulated humanoid robot with dexterous hands to interact with objects
-          from language, so that the generated motion can actually be executed in physics,
-          not just look plausible. The project has made substantial progress and is now
-          scaling toward a single general model across many kinds of interaction.</p>
-      </article>
-
-      <div class="cards cards-two">
-        <article class="card">
-          <video class="card-media" src="assets/rethoi.mp4" poster="assets/rethoi.jpg" autoplay muted loop playsinline aria-label="RetHOI samples: generated humans interacting with objects"></video>
-          <div class="card-top"><span class="tag">Interact · Thesis</span><span class="when">2025</span></div>
-          <h3>RetHOI</h3>
-          <p class="with">Text-driven 3D human–object interaction synthesis</p>
-          <p>Parallel RetNet branches with bidirectional cross-retention between human and
-            object trajectories, replacing the Transformers in HOI-Diff.</p>
-          <a class="more" href="https://github.com/Eric031212/RetHOI" target="_blank" rel="noopener">Code →</a>
-        </article>
-
-        <article class="card">
-          <img class="card-media fit" src="assets/scgc.jpg" alt="SCGC pipeline overview" loading="lazy">
-          <div class="card-top"><span class="tag">See · VRCAI 2025</span><span class="when">2024–25</span></div>
-          <h3>SCGC</h3>
-          <p class="with">Sparse control-guided Gaussian Splatting</p>
-          <p>Sparse control points refined by a small Transformer give Scaffold-GS explicit
-            structure, with dual-level contrastive learning for multi-view consistency.</p>
-          <a class="more" href="https://github.com/Eric031212/SCGC" target="_blank" rel="noopener">Code →</a>
-        </article>
-      </div>
-
-      <details class="earlier">
-        <summary>Earlier projects</summary>
-        <ul>
-          <li>Monocular 4D dynamic scene reconstruction, mentored by Heng Yu (Stanford), 2024</li>
-          <li>Semantic understanding in machine-to-machine communication, with Prof. Ricky Yuen-Tan Hou, 2024</li>
-          <li>Lightweight 2D human pose estimation on edge devices, with Prof. Shuhong Chen, 2023</li>
-          <li>Sign-language video-to-text · Chest X-ray report generation, 2024</li>
-        </ul>
-      </details>
-
-      <h3 class="sub">Other work</h3>
-      <div class="cards cards-two">
-        <article class="card">
-          <img class="card-media fit" src="assets/medvlm.jpg" alt="Study pipeline: medical VQA benchmarks, size-matched general and medical models, prompt strategies, scoring and statistics" loading="lazy">
-          <div class="card-top"><span class="tag">Under review · MIDL 2027</span><span class="when">2026</span></div>
-          <h3>What Do Medical VQA Comparisons Measure?</h3>
-          <p class="with">Prompt, abstention policy, parser and benchmark exposure in a size-matched evaluation · with Dr. Jiaxi Yang, Zhejiang Lab</p>
-          <p>A controlled, training-free study of general and medical vision-language models
-            at matched sizes, asking how much of their medical VQA scores comes from the prompt,
-            the option to answer "uncertain", the answer parser, and benchmark exposure.</p>
-          <a class="more" href="https://github.com/Eric031212/med-vlm-prompting" target="_blank" rel="noopener">Code →</a>
-        </article>
-
-        <article class="card">
-          <img class="card-media fit" src="assets/mambaguard.jpg" alt="MambaGuard-MOO architecture overview" loading="lazy">
-          <div class="card-top"><span class="tag">BigData-W 2025</span><span class="when">2025</span></div>
-          <h3>MambaGuard-MOO</h3>
-          <p class="with">Multi-objective safe drug recommendation</p>
-          <p>A state-space model over longitudinal patient records, with drug–drug interaction
-            constraints and contrastive drug embeddings.</p>
-          <a class="more" href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ PUBLICATIONS ============ -->
-    <section id="pubs" class="block">
-      <h2>Publications</h2>
-      <ol class="pubs">
-        <li>
-          <img class="thumb" src="assets/scgc.jpg" alt="SCGC pipeline overview" loading="lazy">
-          <div>
-            <span class="venue">VRCAI 2025</span>
-            <p class="ptitle">SCGC: Sparse Control-Guided Gaussian Splatting with Contrastive Learning</p>
-            <p class="pmeta"><b>Hongtao Xie</b>, Hui Zhang</p>
-            <p class="pmeta"><i>ACM SIGGRAPH VRCAI 2025</i></p>
-            <p class="plinks">
-              <a href="assets/papers/SCGC_VRCAI2025.pdf" target="_blank" rel="noopener">PDF</a>
-              <a href="https://doi.org/10.1145/3779232.3779453" target="_blank" rel="noopener">DOI</a>
-              <a href="https://github.com/Eric031212/SCGC" target="_blank" rel="noopener">Code</a>
-            </p>
+        <!-- Projects panel -->
+        <div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
+          <div class="filters" aria-label="Filter projects">
+            <button class="chip on" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="see" aria-pressed="false">See</button>
+            <button class="chip" data-filter="interact" aria-pressed="false">Interact</button>
+            <button class="chip" data-filter="other" aria-pressed="false">Other</button>
           </div>
-        </li>
-        <li>
-          <img class="thumb" src="assets/mambaguard.jpg" alt="MambaGuard-MOO architecture overview" loading="lazy">
-          <div>
-            <span class="venue">BigData-W 2025</span>
-            <p class="ptitle">MambaGuard-MOO: Multi-Objective Safe Drug Recommendation with Contrastive Learning</p>
-            <p class="pmeta"><b>Hongtao Xie</b>, Shengxin Zhu</p>
-            <p class="pmeta"><i>IEEE BigData 2025 Workshop on AI in Big Data Analytics for Healthcare</i></p>
-            <p class="plinks">
-              <a href="assets/papers/MambaGuard-MOO_BigDataW2025.pdf" target="_blank" rel="noopener">PDF</a>
-              <a href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code</a>
-            </p>
+
+          <div class="proj-list">
+            <article class="proj" data-cat="interact">
+              <video class="proj-media" src="assets/rethoi.mp4" poster="assets/rethoi.jpg" autoplay muted loop playsinline aria-label="RetHOI samples: generated humans interacting with objects"></video>
+              <div class="proj-body">
+                <div class="card-top"><span class="tag">Interact · Thesis</span><span class="when">2025</span></div>
+                <h3>RetHOI</h3>
+                <p class="with">Text-driven 3D human–object interaction synthesis</p>
+                <p>Parallel RetNet branches with bidirectional cross-retention between human and
+                  object trajectories, replacing the Transformers in HOI-Diff.</p>
+                <a class="more" href="https://github.com/Eric031212/RetHOI" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </article>
+
+            <article class="proj" data-cat="see">
+              <img class="proj-media fit" src="assets/scgc.jpg" alt="SCGC pipeline overview" loading="lazy">
+              <div class="proj-body">
+                <div class="card-top"><span class="tag">See · VRCAI 2025</span><span class="when">2024–25</span></div>
+                <h3>SCGC</h3>
+                <p class="with">Sparse control-guided Gaussian Splatting</p>
+                <p>Sparse control points refined by a small Transformer give Scaffold-GS explicit
+                  structure, with dual-level contrastive learning for multi-view consistency.</p>
+                <a class="more" href="https://github.com/Eric031212/SCGC" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </article>
+
+            <article class="proj" data-cat="other">
+              <img class="proj-media fit" src="assets/medvlm.jpg" alt="Study pipeline: medical VQA benchmarks, size-matched general and medical models, prompt strategies, scoring and statistics" loading="lazy">
+              <div class="proj-body">
+                <div class="card-top"><span class="tag tag-review">Under review · MIDL 2027</span><span class="when">2026</span></div>
+                <h3>What Do Medical VQA Comparisons Measure?</h3>
+                <p class="with">Prompt, abstention policy, parser and benchmark exposure in a size-matched evaluation · with Dr. Jiaxi Yang, Zhejiang Lab</p>
+                <p>A controlled, training-free study of general and medical vision-language models
+                  at matched sizes, asking how much of their medical VQA scores comes from the prompt,
+                  the option to answer "uncertain", the answer parser, and benchmark exposure.</p>
+                <a class="more" href="https://github.com/Eric031212/med-vlm-prompting" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </article>
+
+            <article class="proj" data-cat="other">
+              <img class="proj-media fit" src="assets/mambaguard.jpg" alt="MambaGuard-MOO architecture overview" loading="lazy">
+              <div class="proj-body">
+                <div class="card-top"><span class="tag">BigData-W 2025</span><span class="when">2025</span></div>
+                <h3>MambaGuard-MOO</h3>
+                <p class="with">Multi-objective safe drug recommendation</p>
+                <p>A state-space model over longitudinal patient records, with drug–drug interaction
+                  constraints and contrastive drug embeddings.</p>
+                <a class="more" href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code →</a>
+              </div>
+            </article>
           </div>
-        </li>
-      </ol>
-    </section>
 
-    <!-- ============ NEWS ============ -->
-    <section id="news" class="block">
-      <h2>News</h2>
-      <ul class="news">
-        <li><time>Nov 2026</time> <span>Wrapped up a study on <b>medical vision-language models</b> with Dr. Jiaxi Yang (Zhejiang Lab); paper now under review at <b>MIDL 2027</b>.</span></li>
-        <li><time>Nov 2026</time> <span>Started collaborating with <b>Prof. Huaizu Jiang's group at Northeastern University</b> on text-driven humanoid–object interaction.</span></li>
-        <li><time>Sep 2026</time> <span>Joined <b>Brown University</b> for an Sc.M. in ECE. Hello, Providence!</span></li>
-        <li><time>2025</time> <span><b>SCGC</b> accepted to ACM SIGGRAPH VRCAI 2025.</span></li>
-        <li><time>2025</time> <span><b>MambaGuard-MOO</b> accepted to the IEEE BigData 2025 healthcare workshop.</span></li>
-      </ul>
-    </section>
+          <details class="earlier">
+            <summary>Earlier projects (4)</summary>
+            <ul>
+              <li>Monocular 4D dynamic scene reconstruction, mentored by Heng Yu (Stanford), 2024</li>
+              <li>Semantic understanding in machine-to-machine communication, with Prof. Ricky Yuen-Tan Hou, 2024</li>
+              <li>Lightweight 2D human pose estimation on edge devices, with Prof. Shuhong Chen, 2023</li>
+              <li>Sign-language video-to-text · Chest X-ray report generation, 2024</li>
+            </ul>
+          </details>
+        </div>
 
-    <!-- ============ EDUCATION ============ -->
-    <section id="education" class="block">
-      <h2>Education</h2>
-      <ul class="edu">
-        <li>
-          <div><b>Brown University</b><span>Sc.M. in Electrical and Computer Engineering</span></div>
-          <time>2026 – 2028 (expected)</time>
-        </li>
-        <li>
-          <div><b>Beijing Normal–Hong Kong Baptist University (BNBU)</b><span>B.S. (Honors) in Computer Science and Technology</span></div>
-          <time>2022 – 2026</time>
-        </li>
-      </ul>
-    </section>
+        <!-- Publications panel -->
+        <div class="panel" id="pubs" role="tabpanel" aria-labelledby="tab-pubs">
+          <ol class="pubs">
+            <li>
+              <img class="thumb" src="assets/scgc.jpg" alt="SCGC pipeline overview" loading="lazy">
+              <div>
+                <span class="venue">VRCAI 2025</span>
+                <p class="ptitle">SCGC: Sparse Control-Guided Gaussian Splatting with Contrastive Learning</p>
+                <p class="pmeta"><b>Hongtao Xie</b>, Hui Zhang</p>
+                <p class="pmeta"><i>ACM SIGGRAPH VRCAI 2025</i></p>
+                <p class="plinks">
+                  <a href="assets/papers/SCGC_VRCAI2025.pdf" target="_blank" rel="noopener">PDF</a>
+                  <a href="https://doi.org/10.1145/3779232.3779453" target="_blank" rel="noopener">DOI</a>
+                  <a href="https://github.com/Eric031212/SCGC" target="_blank" rel="noopener">Code</a>
+                </p>
+              </div>
+            </li>
+            <li>
+              <img class="thumb" src="assets/mambaguard.jpg" alt="MambaGuard-MOO architecture overview" loading="lazy">
+              <div>
+                <span class="venue">BigData-W 2025</span>
+                <p class="ptitle">MambaGuard-MOO: Multi-Objective Safe Drug Recommendation with Contrastive Learning</p>
+                <p class="pmeta"><b>Hongtao Xie</b>, Shengxin Zhu</p>
+                <p class="pmeta"><i>IEEE BigData 2025 Workshop on AI in Big Data Analytics for Healthcare</i></p>
+                <p class="plinks">
+                  <a href="assets/papers/MambaGuard-MOO_BigDataW2025.pdf" target="_blank" rel="noopener">PDF</a>
+                  <a href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code</a>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-    <!-- ============ COLLAB ============ -->
-    <section id="collab" class="block">
-      <div class="collab">
-        <h2>Looking for a PhD · Fall 2028</h2>
-        <p>I'm applying for <b>PhD positions starting in Fall 2028</b> in robotics and embodied AI.
-          I'd love to hear from groups working on:</p>
-        <ul class="wants">
-          <li><b>Seeing</b>: 3D / 4D reconstruction, Gaussian Splatting, dynamic scenes</li>
-          <li><b>Understanding</b>: world models, latent representations, self-supervised learning</li>
-          <li><b>Interacting</b>: humanoid control and human–object interaction in physics</li>
-        </ul>
-        <a class="btn btn-solid btn-big js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu" data-subject="PhD opportunities (Fall 2028)" data-show>hongtao_xie [at] brown.edu</a>
-        <p class="small">I'm also always happy to collaborate on research in the meantime.</p>
+      <!-- ============ NEWS + PHD ============ -->
+      <div class="duo">
+        <section id="news" class="block">
+          <h2>News</h2>
+          <ul class="news">
+            <li><time>Nov 2026</time> <span>Wrapped up a study on <b>medical vision-language models</b> with Dr. Jiaxi Yang (Zhejiang Lab); paper now under review at <b>MIDL 2027</b>.</span></li>
+            <li><time>Nov 2026</time> <span>Started collaborating with <b>Prof. Huaizu Jiang's group at Northeastern University</b> on text-driven humanoid–object interaction.</span></li>
+            <li><time>Sep 2026</time> <span>Joined <b>Brown University</b> for an Sc.M. in ECE. Hello, Providence!</span></li>
+          </ul>
+          <details class="earlier news-more">
+            <summary>Older news</summary>
+            <ul class="news">
+              <li><time>2025</time> <span><b>SCGC</b> accepted to ACM SIGGRAPH VRCAI 2025.</span></li>
+              <li><time>2025</time> <span><b>MambaGuard-MOO</b> accepted to the IEEE BigData 2025 healthcare workshop.</span></li>
+            </ul>
+          </details>
+        </section>
+
+        <section id="collab" class="block">
+          <div class="collab">
+            <h2>Looking for a PhD · Fall 2028</h2>
+            <p>I'm applying for <b>PhD positions starting in Fall 2028</b> in robotics and embodied AI.
+              I'd love to hear from groups working on:</p>
+            <ul class="wants">
+              <li><b>Seeing</b>: 3D / 4D reconstruction, Gaussian Splatting, dynamic scenes</li>
+              <li><b>Understanding</b>: world models, latent representations, self-supervised learning</li>
+              <li><b>Interacting</b>: humanoid control and human–object interaction in physics</li>
+            </ul>
+            <a class="btn btn-solid js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu" data-subject="PhD opportunities (Fall 2028)" data-show>hongtao_xie [at] brown.edu</a>
+            <p class="small">I'm also always happy to collaborate on research in the meantime.</p>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <!-- ============ OFF STAGE ============ -->
-    <section class="block">
-      <h2>Beyond research</h2>
-      <div class="playground">
-        <div class="bubbles" aria-hidden="true"></div>
-        <div class="tile">
-          <span class="px-icon">🎸🎹</span>
-          <p class="px-title">MUSIC</p>
-          <p>I love playing guitar and piano.</p>
+      <section class="block edu-mobile">
+        <div class="edu edu-main">
+          <h2>Education</h2>
+          <div class="edu-item">
+            <b>Brown University</b>
+            <span>Sc.M. in Electrical and Computer Engineering</span>
+            <time>2026 – 2028 (expected)</time>
+          </div>
+          <div class="edu-item">
+            <b>Beijing Normal–Hong Kong Baptist University (BNBU)</b>
+            <span>B.S. (Honors) in Computer Science and Technology</span>
+            <time>2022 – 2026</time>
+          </div>
         </div>
-        <div class="tile">
-          <img class="px-img" src="assets/pibbo.png" alt="Pibbo, a pixel sea otter" width="34" height="34">
-          <p class="px-title">PIBBO</p>
-          <p>A tiny pixel-otter desktop pet for the Mac that I built. It barely uses any memory.
-            <a href="https://github.com/Eric031212/pibbos-tidepool" target="_blank" rel="noopener">Meet Pibbo →</a></p>
+        </section>
+
+      <!-- ============ OFF STAGE ============ -->
+      <section class="block">
+        <h2>Beyond research</h2>
+        <div class="playground">
+          <div class="bubbles" aria-hidden="true"></div>
+          <div class="tile">
+            <span class="px-icon">🎸🎹</span>
+            <p class="px-title">MUSIC</p>
+            <p>I love playing guitar and piano.</p>
+          </div>
+          <div class="tile">
+            <img class="px-img" src="assets/pibbo.png" alt="Pibbo, a pixel sea otter" width="34" height="34">
+            <p class="px-title">PIBBO</p>
+            <p>A tiny pixel-otter desktop pet for the Mac that I built. It barely uses any memory.
+              <a href="https://github.com/Eric031212/pibbos-tidepool" target="_blank" rel="noopener">Meet Pibbo →</a></p>
+          </div>
+          <div class="tile">
+            <span class="px-icon">⚽🏸🏀</span>
+            <p class="px-title">SPORTS</p>
+            <p>Football, badminton and basketball whenever I can.</p>
+          </div>
         </div>
-        <div class="tile">
-          <span class="px-icon">⚽🏸🏀</span>
-          <p class="px-title">SPORTS</p>
-          <p>Football, badminton and basketball whenever I can.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <footer class="footer">
     <p>Made with <span class="heart">♥</span>, curiosity and a lot of coffee by Hongtao · © 2026</p>
-    <p class="updated">Last updated: November 2026</p>
+    <p class="updated">Last updated: December 2026</p>
   </footer>
 
   <script src="main.js"></script>
