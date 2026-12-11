@@ -239,11 +239,11 @@ html:not(.js-tabs) .panel + .panel { margin-top: 28px; }
 .nav-end { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); }
 .lang-menu { position: relative; }
 .lang-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
-  border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer;
-  font: 500 13px/1 var(--sans); color: var(--muted);
+  display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 4px;
+  border: 0; background: none; cursor: pointer;
+  font: 500 14px/1 var(--sans); color: var(--muted);
 }
-.lang-btn:hover, .lang-btn[aria-expanded="true"] { color: var(--sea); border-color: var(--teal); }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { color: var(--sea); }
 .lang-btn .caret { transition: transform .2s; }
 .lang-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
 .lang-list {
@@ -297,7 +297,8 @@ html:lang(zh-Hans) i, html:lang(zh-Hant) i { font-style: normal; color: var(--se
   .menu-btn { display: flex; }
   .nav-end { gap: 10px; }
   .lang-btn .lang-current { display: none; }
-  .lang-btn { padding: 0 10px; height: 38px; }
+  .lang-btn { width: 38px; height: 38px; justify-content: center; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .lang-btn .caret { display: none; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0; display: none;
     flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px;
