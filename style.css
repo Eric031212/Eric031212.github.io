@@ -235,15 +235,30 @@ html:not(.js-tabs) .panel + .panel { margin-top: 28px; }
 /* ---------- responsive ---------- */
 .edu-mobile { display: none; }
 /* ---------- language switcher ---------- */
-.nav-links { order: 1; } .lang-switch { order: 2; } .menu-btn { order: 3; }
+.nav-links { order: 1; } .lang-menu { order: 2; } .menu-btn { order: 3; }
 .nav-end { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); }
-.lang-switch { display: inline-flex; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
-.lang-switch button {
-  border: 0; background: none; cursor: pointer; font: 600 12px/1 var(--sans); color: var(--muted);
-  padding: 6px 9px; border-radius: 999px; min-width: 30px;
+.lang-menu { position: relative; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer;
+  font: 500 13px/1 var(--sans); color: var(--muted);
 }
-.lang-switch button:hover { color: var(--sea); }
-.lang-switch button[aria-pressed="true"] { background: var(--sea); color: #fff; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { color: var(--sea); border-color: var(--teal); }
+.lang-btn .caret { transition: transform .2s; }
+.lang-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.lang-list {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 150px;
+  margin: 0; padding: 6px; list-style: none; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(11, 42, 69, .14);
+}
+.lang-list button {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  padding: 9px 12px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  font: 500 14px/1.2 var(--sans); color: var(--ink); text-align: left;
+}
+.lang-list button:hover, .lang-list button:focus-visible { background: var(--foam); color: var(--sea); outline: none; }
+.lang-list button[aria-checked="true"] { color: var(--sea); font-weight: 600; }
+.lang-list button[aria-checked="true"]::after { content: "✓"; font-size: 13px; }
 .name-en { display: block; font-size: .5em; font-weight: 400; color: var(--muted); margin-top: 4px; }
 
 /* Chinese: fall back to good CJK system fonts (Inter / Fraunces have no CJK glyphs). */
@@ -281,6 +296,8 @@ html:lang(zh-Hans) i, html:lang(zh-Hant) i { font-style: normal; color: var(--se
   .playground { grid-template-columns: 1fr; }
   .menu-btn { display: flex; }
   .nav-end { gap: 10px; }
+  .lang-btn .lang-current { display: none; }
+  .lang-btn { padding: 0 10px; height: 38px; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0; display: none;
     flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px;

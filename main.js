@@ -27,14 +27,43 @@ function setLang(lang) {
   document.documentElement.lang = LANGS[lang];
   document.title = dict["meta.title"] || englishTitle;
   document.querySelectorAll("[data-cv]").forEach((a) => { a.href = CV_FILES[lang]; });
-  document.querySelectorAll(".lang-switch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.querySelectorAll(".lang-list [data-lang]").forEach((b) => {
+    const on = b.dataset.lang === lang;
+    b.setAttribute("aria-checked", on);
+    if (on) document.querySelector(".lang-current").textContent = b.textContent;
+  });
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 const urlLang = new URLSearchParams(location.search).get("lang");
 let savedLang = null;
 try { savedLang = localStorage.getItem("lang"); } catch (e) {}
 setLang(urlLang || savedLang || "en");
-document.querySelectorAll(".lang-switch button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+// Dropdown: click the globe button to open the three choices.
+const langBtn = document.querySelector(".lang-btn");
+const langList = document.getElementById("lang-list");
+const langItems = [...langList.querySelectorAll("[data-lang]")];
+function toggleLangMenu(open, focusItem) {
+  langList.hidden = !open;
+  langBtn.setAttribute("aria-expanded", open);
+  if (open && focusItem) (langItems.find((b) => b.getAttribute("aria-checked") === "true") || langItems[0]).focus();
+}
+langBtn.addEventListener("click", () => toggleLangMenu(langList.hidden, false));
+langBtn.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown") { e.preventDefault(); toggleLangMenu(true, true); }
+});
+langItems.forEach((b, i) => {
+  b.addEventListener("click", () => { setLang(b.dataset.lang); toggleLangMenu(false); langBtn.focus(); });
+  b.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      langItems[(i + (e.key === "ArrowDown" ? 1 : langItems.length - 1)) % langItems.length].focus();
+    }
+  });
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".lang-menu")) toggleLangMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !langList.hidden) { toggleLangMenu(false); langBtn.focus(); }
+});
 
 // Assemble email links at runtime so the address is not plain text in the HTML.
 document.querySelectorAll(".js-email").forEach((a) => {
