@@ -234,6 +234,30 @@ html:not(.js-tabs) .panel + .panel { margin-top: 28px; }
 
 /* ---------- responsive ---------- */
 .edu-mobile { display: none; }
+/* ---------- language switcher ---------- */
+.nav-links { order: 1; } .lang-switch { order: 2; } .menu-btn { order: 3; }
+.nav-end { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); }
+.lang-switch { display: inline-flex; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.lang-switch button {
+  border: 0; background: none; cursor: pointer; font: 600 12px/1 var(--sans); color: var(--muted);
+  padding: 6px 9px; border-radius: 999px; min-width: 30px;
+}
+.lang-switch button:hover { color: var(--sea); }
+.lang-switch button[aria-pressed="true"] { background: var(--sea); color: #fff; }
+.name-en { display: block; font-size: .5em; font-weight: 400; color: var(--muted); margin-top: 4px; }
+
+/* Chinese: fall back to good CJK system fonts (Inter / Fraunces have no CJK glyphs). */
+html:lang(zh-Hans) {
+  --sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --serif: "Fraunces", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+html:lang(zh-Hant) {
+  --sans: "Inter", "PingFang TC", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --serif: "Fraunces", "PingFang TC", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+html:lang(zh-Hans) .bio, html:lang(zh-Hant) .bio { line-height: 1.85; }
+html:lang(zh-Hans) i, html:lang(zh-Hant) i { font-style: normal; color: var(--sea); }
+
 @media (max-width: 1080px) {
   .duo { grid-template-columns: 1fr; gap: 0; }
   .proj { grid-template-columns: 200px minmax(0, 1fr); }
@@ -256,6 +280,7 @@ html:not(.js-tabs) .panel + .panel { margin-top: 28px; }
   .thumb { max-width: 420px; }
   .playground { grid-template-columns: 1fr; }
   .menu-btn { display: flex; }
+  .nav-end { gap: 10px; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0; display: none;
     flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px;

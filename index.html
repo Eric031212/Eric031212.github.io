@@ -13,15 +13,22 @@
 </head>
 <body>
   <nav class="nav">
-    <a class="logo" href="#top">Hongtao Xie</a>
+    <a class="logo" href="#top" data-i18n="nav.logo">Hongtao Xie</a>
+    <div class="nav-end">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh-CN" lang="zh-Hans" aria-pressed="false" title="简体中文">简</button>
+      <button type="button" data-lang="zh-TW" lang="zh-Hant" aria-pressed="false" title="繁體中文">繁</button>
+    </div>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     <div class="nav-links" id="nav-links">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#pubs" data-tab="pubs">Publications</a>
-      <a href="#news">News</a>
-      <a href="assets/Hongtao_Xie_CV.pdf" target="_blank" rel="noopener">CV</a>
-      <a class="nav-cta" href="#collab">PhD 2028</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#pubs" data-tab="pubs" data-i18n="nav.pubs">Publications</a>
+      <a href="#news" data-i18n="nav.news">News</a>
+      <a href="assets/Hongtao_Xie_CV.pdf" data-cv data-i18n="nav.cv" target="_blank" rel="noopener">CV</a>
+      <a class="nav-cta" href="#collab" data-i18n="nav.phd">PhD 2028</a>
+    </div>
     </div>
   </nav>
 
@@ -29,27 +36,27 @@
     <!-- ============ PROFILE SIDEBAR ============ -->
     <aside class="profile">
       <img class="avatar" src="assets/avatar.webp" alt="Portrait of Hongtao Xie" width="160" height="160">
-      <h1>Hongtao Xie</h1>
-      <p class="role">Sc.M. student, Electrical &amp; Computer Engineering<br>Brown University</p>
-      <a class="status" href="#collab"><span class="dot"></span>Seeking PhD · Fall 2028</a>
+      <h1 data-i18n="side.name">Hongtao Xie</h1>
+      <p class="role" data-i18n="side.role">Sc.M. student, Electrical &amp; Computer Engineering<br>Brown University</p>
+      <a class="status" href="#collab" data-i18n="side.status"><span class="dot"></span>Seeking PhD · Fall 2028</a>
       <div class="links">
-        <a class="btn btn-solid js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu">Email</a>
-        <a class="btn" href="assets/Hongtao_Xie_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="btn btn-solid js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu" data-i18n="side.email">Email</a>
+        <a class="btn" href="assets/Hongtao_Xie_CV.pdf" data-cv data-i18n="nav.cv" target="_blank" rel="noopener">CV</a>
         <a class="btn" href="https://scholar.google.com/citations?user=waF7ttYAAAAJ" target="_blank" rel="noopener">Scholar</a>
         <a class="btn" href="https://github.com/Eric031212" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/hongtao-xie-204811407/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://orcid.org/0009-0004-3703-3372" target="_blank" rel="noopener">ORCID</a>
       </div>
       <div class="edu edu-side" id="education">
-        <p class="side-label">Education</p>
+        <p class="side-label" data-i18n="edu.title">Education</p>
         <div class="edu-item">
-          <b>Brown University</b>
-          <span>Sc.M. in Electrical and Computer Engineering</span>
-          <time>2026 – 2028 (expected)</time>
+          <b data-i18n="edu.brown">Brown University</b>
+          <span data-i18n="edu.brown.deg">Sc.M. in Electrical and Computer Engineering</span>
+          <time data-i18n="edu.brown.time">2026 – 2028 (expected)</time>
         </div>
         <div class="edu-item">
-          <b>Beijing Normal–Hong Kong Baptist University (BNBU)</b>
-          <span>B.S. (Honors) in Computer Science and Technology</span>
+          <b data-i18n="edu.bnbu">Beijing Normal–Hong Kong Baptist University (BNBU)</b>
+          <span data-i18n="edu.bnbu.deg">B.S. (Honors) in Computer Science and Technology</span>
           <time>2022 – 2026</time>
         </div>
       </div>
@@ -58,7 +65,7 @@
     <main>
       <!-- ============ ABOUT ============ -->
       <section id="about" class="block">
-        <p class="bio">
+        <p class="bio" data-i18n="about.bio">
           I want to build robots that <b>see, understand, and interact with</b> the physical
           world. My work follows that arc: reconstructing 3D/4D scenes with Gaussian Splatting
           (<i>seeing</i>), learning latent representations and world models of how the world
@@ -71,88 +78,88 @@
         <ol class="arc" aria-label="Research arc: see, understand, interact">
           <li class="arc-step">
             <span class="arc-num">01 · SEE</span>
-            <h3>See the world</h3>
-            <p>3D / 4D scene reconstruction with Gaussian Splatting, dynamic scenes, human pose.</p>
-            <p class="arc-work">SCGC (VRCAI 2025) · Monocular 4D reconstruction</p>
+            <h3 data-i18n="arc.see.h">See the world</h3>
+            <p data-i18n="arc.see.p">3D / 4D scene reconstruction with Gaussian Splatting, dynamic scenes, human pose.</p>
+            <p class="arc-work" data-i18n="arc.see.w">SCGC (VRCAI 2025) · Monocular 4D reconstruction</p>
           </li>
           <li class="arc-step">
             <span class="arc-num">02 · UNDERSTAND</span>
-            <h3>Understand the world</h3>
-            <p>Latent representations, world models, and self-supervised learning: how the world behaves, not just how it looks.</p>
-            <p class="arc-work">Exploring: world models &amp; latent dynamics · Contrastive representation learning</p>
+            <h3 data-i18n="arc.und.h">Understand the world</h3>
+            <p data-i18n="arc.und.p">Latent representations, world models, and self-supervised learning: how the world behaves, not just how it looks.</p>
+            <p class="arc-work" data-i18n="arc.und.w">Exploring: world models &amp; latent dynamics · Contrastive representation learning</p>
           </li>
           <li class="arc-step arc-current">
             <span class="arc-num">03 · INTERACT</span>
-            <h3>Interact with the world</h3>
-            <p>Humanoid–object interaction from language, in kinematics and in physics.</p>
-            <p class="arc-work">T2HOI (current focus) · RetHOI</p>
+            <h3 data-i18n="arc.int.h">Interact with the world</h3>
+            <p data-i18n="arc.int.p">Humanoid–object interaction from language, in kinematics and in physics.</p>
+            <p class="arc-work" data-i18n="arc.int.w">T2HOI (current focus) · RetHOI</p>
           </li>
         </ol>
       </section>
 
       <!-- ============ RESEARCH ============ -->
       <section id="research" class="block">
-        <h2>Research</h2>
+        <h2 data-i18n="research.title">Research</h2>
 
         <article class="card card-now">
-          <div class="card-top"><span class="tag tag-now">Current focus · Interact</span><span class="when">Nov 2026 –</span></div>
-          <h3>T2HOI: text-driven humanoid–object interaction in physics</h3>
-          <p class="with">with Prof. Huaizu Jiang's group and Zichong Meng, Northeastern University</p>
-          <p>Teaching a simulated humanoid robot with dexterous hands to interact with objects
+          <div class="card-top"><span class="tag tag-now" data-i18n="t2hoi.tag">Current focus · Interact</span><span class="when" data-i18n="t2hoi.when">Nov 2026 –</span></div>
+          <h3 data-i18n="t2hoi.h">T2HOI: text-driven humanoid–object interaction in physics</h3>
+          <p class="with" data-i18n="t2hoi.with">with Prof. Huaizu Jiang's group and Zichong Meng, Northeastern University</p>
+          <p data-i18n="t2hoi.p">Teaching a simulated humanoid robot with dexterous hands to interact with objects
             from language, so that the generated motion can actually be executed in physics,
             not just look plausible. The project has made substantial progress and is now
             scaling toward a single general model across many kinds of interaction.</p>
         </article>
 
         <div class="tabs" role="tablist" aria-label="Research outputs">
-          <button class="tab" role="tab" id="tab-projects" aria-controls="projects" aria-selected="true">Projects <span class="count">4</span></button>
-          <button class="tab" role="tab" id="tab-pubs" aria-controls="pubs" aria-selected="false" tabindex="-1">Publications <span class="count">2</span></button>
+          <button class="tab" role="tab" id="tab-projects" data-i18n="tab.projects" aria-controls="projects" aria-selected="true">Projects <span class="count">4</span></button>
+          <button class="tab" role="tab" id="tab-pubs" data-i18n="tab.pubs" aria-controls="pubs" aria-selected="false" tabindex="-1">Publications <span class="count">2</span></button>
         </div>
 
         <!-- Projects panel -->
         <div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
           <div class="filters" aria-label="Filter projects">
-            <button class="chip on" data-filter="all" aria-pressed="true">All</button>
-            <button class="chip" data-filter="see" aria-pressed="false">See</button>
-            <button class="chip" data-filter="interact" aria-pressed="false">Interact</button>
-            <button class="chip" data-filter="other" aria-pressed="false">Other</button>
+            <button class="chip on" data-filter="all" data-i18n="chip.all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="see" data-i18n="chip.see" aria-pressed="false">See</button>
+            <button class="chip" data-filter="interact" data-i18n="chip.interact" aria-pressed="false">Interact</button>
+            <button class="chip" data-filter="other" data-i18n="chip.other" aria-pressed="false">Other</button>
           </div>
 
           <div class="proj-list">
             <article class="proj" data-cat="interact">
               <video class="proj-media" src="assets/rethoi.mp4" poster="assets/rethoi.jpg" autoplay muted loop playsinline aria-label="RetHOI samples: generated humans interacting with objects"></video>
               <div class="proj-body">
-                <div class="card-top"><span class="tag">Interact · Thesis</span><span class="when">2025</span></div>
+                <div class="card-top"><span class="tag" data-i18n="rethoi.tag">Interact · Thesis</span><span class="when">2025</span></div>
                 <h3>RetHOI</h3>
-                <p class="with">Text-driven 3D human–object interaction synthesis</p>
-                <p>Parallel RetNet branches with bidirectional cross-retention between human and
+                <p class="with" data-i18n="rethoi.with">Text-driven 3D human–object interaction synthesis</p>
+                <p data-i18n="rethoi.p">Parallel RetNet branches with bidirectional cross-retention between human and
                   object trajectories, replacing the Transformers in HOI-Diff.</p>
-                <a class="more" href="https://github.com/Eric031212/RetHOI" target="_blank" rel="noopener">Code →</a>
+                <a class="more" data-i18n="more.code" href="https://github.com/Eric031212/RetHOI" target="_blank" rel="noopener">Code →</a>
               </div>
             </article>
 
             <article class="proj" data-cat="see">
               <img class="proj-media fit" src="assets/scgc.jpg" alt="SCGC pipeline overview" loading="lazy">
               <div class="proj-body">
-                <div class="card-top"><span class="tag">See · VRCAI 2025</span><span class="when">2024–25</span></div>
+                <div class="card-top"><span class="tag" data-i18n="scgc.tag">See · VRCAI 2025</span><span class="when">2024–25</span></div>
                 <h3>SCGC</h3>
-                <p class="with">Sparse control-guided Gaussian Splatting</p>
-                <p>Sparse control points refined by a small Transformer give Scaffold-GS explicit
+                <p class="with" data-i18n="scgc.with">Sparse control-guided Gaussian Splatting</p>
+                <p data-i18n="scgc.p">Sparse control points refined by a small Transformer give Scaffold-GS explicit
                   structure, with dual-level contrastive learning for multi-view consistency.</p>
-                <a class="more" href="https://github.com/Eric031212/SCGC" target="_blank" rel="noopener">Code →</a>
+                <a class="more" data-i18n="more.code" href="https://github.com/Eric031212/SCGC" target="_blank" rel="noopener">Code →</a>
               </div>
             </article>
 
             <article class="proj" data-cat="other">
               <img class="proj-media fit" src="assets/medvlm.jpg" alt="Study pipeline: medical VQA benchmarks, size-matched general and medical models, prompt strategies, scoring and statistics" loading="lazy">
               <div class="proj-body">
-                <div class="card-top"><span class="tag tag-review">Under review · MIDL 2027</span><span class="when">2026</span></div>
+                <div class="card-top"><span class="tag tag-review" data-i18n="medvlm.tag">Under review · MIDL 2027</span><span class="when">2026</span></div>
                 <h3>What Do Medical VQA Comparisons Measure?</h3>
-                <p class="with">Prompt, abstention policy, parser and benchmark exposure in a size-matched evaluation · with Dr. Jiaxi Yang, Zhejiang Lab</p>
-                <p>A controlled, training-free study of general and medical vision-language models
+                <p class="with" data-i18n="medvlm.with">Prompt, abstention policy, parser and benchmark exposure in a size-matched evaluation · with Dr. Jiaxi Yang, Zhejiang Lab</p>
+                <p data-i18n="medvlm.p">A controlled, training-free study of general and medical vision-language models
                   at matched sizes, asking how much of their medical VQA scores comes from the prompt,
                   the option to answer "uncertain", the answer parser, and benchmark exposure.</p>
-                <a class="more" href="https://github.com/Eric031212/med-vlm-prompting" target="_blank" rel="noopener">Code →</a>
+                <a class="more" data-i18n="more.code" href="https://github.com/Eric031212/med-vlm-prompting" target="_blank" rel="noopener">Code →</a>
               </div>
             </article>
 
@@ -161,21 +168,21 @@
               <div class="proj-body">
                 <div class="card-top"><span class="tag">BigData-W 2025</span><span class="when">2025</span></div>
                 <h3>MambaGuard-MOO</h3>
-                <p class="with">Multi-objective safe drug recommendation</p>
-                <p>A state-space model over longitudinal patient records, with drug–drug interaction
+                <p class="with" data-i18n="mamba.with">Multi-objective safe drug recommendation</p>
+                <p data-i18n="mamba.p">A state-space model over longitudinal patient records, with drug–drug interaction
                   constraints and contrastive drug embeddings.</p>
-                <a class="more" href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code →</a>
+                <a class="more" data-i18n="more.code" href="https://github.com/Eric031212/MambaGuard-MOO" target="_blank" rel="noopener">Code →</a>
               </div>
             </article>
           </div>
 
           <details class="earlier">
-            <summary>Earlier projects (4)</summary>
+            <summary data-i18n="earlier.sum">Earlier projects (4)</summary>
             <ul>
-              <li>Monocular 4D dynamic scene reconstruction, mentored by Heng Yu (Stanford), 2024</li>
-              <li>Semantic understanding in machine-to-machine communication, with Prof. Ricky Yuen-Tan Hou, 2024</li>
-              <li>Lightweight 2D human pose estimation on edge devices, with Prof. Shuhong Chen, 2023</li>
-              <li>Sign-language video-to-text · Chest X-ray report generation, 2024</li>
+              <li data-i18n="earlier.1">Monocular 4D dynamic scene reconstruction, mentored by Heng Yu (Stanford), 2024</li>
+              <li data-i18n="earlier.2">Semantic understanding in machine-to-machine communication, with Prof. Ricky Yuen-Tan Hou, 2024</li>
+              <li data-i18n="earlier.3">Lightweight 2D human pose estimation on edge devices, with Prof. Shuhong Chen, 2023</li>
+              <li data-i18n="earlier.4">Sign-language video-to-text · Chest X-ray report generation, 2024</li>
             </ul>
           </details>
         </div>
@@ -217,48 +224,48 @@
       <!-- ============ NEWS + PHD ============ -->
       <div class="duo">
         <section id="news" class="block">
-          <h2>News</h2>
+          <h2 data-i18n="news.title">News</h2>
           <ul class="news">
-            <li><time>Nov 2026</time> <span>Wrapped up a study on <b>medical vision-language models</b> with Dr. Jiaxi Yang (Zhejiang Lab); paper now under review at <b>MIDL 2027</b>.</span></li>
-            <li><time>Nov 2026</time> <span>Started collaborating with <b>Prof. Huaizu Jiang's group at Northeastern University</b> on text-driven humanoid–object interaction.</span></li>
-            <li><time>Sep 2026</time> <span>Joined <b>Brown University</b> for an Sc.M. in ECE. Hello, Providence!</span></li>
+            <li><time data-i18n="news.1.t">Nov 2026</time> <span data-i18n="news.1">Wrapped up a study on <b>medical vision-language models</b> with Dr. Jiaxi Yang (Zhejiang Lab); paper now under review at <b>MIDL 2027</b>.</span></li>
+            <li><time data-i18n="news.2.t">Nov 2026</time> <span data-i18n="news.2">Started collaborating with <b>Prof. Huaizu Jiang's group at Northeastern University</b> on text-driven humanoid–object interaction.</span></li>
+            <li><time data-i18n="news.3.t">Sep 2026</time> <span data-i18n="news.3">Joined <b>Brown University</b> for an Sc.M. in ECE. Hello, Providence!</span></li>
           </ul>
           <details class="earlier news-more">
-            <summary>Older news</summary>
+            <summary data-i18n="news.older">Older news</summary>
             <ul class="news">
-              <li><time>2025</time> <span><b>SCGC</b> accepted to ACM SIGGRAPH VRCAI 2025.</span></li>
-              <li><time>2025</time> <span><b>MambaGuard-MOO</b> accepted to the IEEE BigData 2025 healthcare workshop.</span></li>
+              <li><time>2025</time> <span data-i18n="news.4"><b>SCGC</b> accepted to ACM SIGGRAPH VRCAI 2025.</span></li>
+              <li><time>2025</time> <span data-i18n="news.5"><b>MambaGuard-MOO</b> accepted to the IEEE BigData 2025 healthcare workshop.</span></li>
             </ul>
           </details>
         </section>
 
         <section id="collab" class="block">
           <div class="collab">
-            <h2>Looking for a PhD · Fall 2028</h2>
-            <p>I'm applying for <b>PhD positions starting in Fall 2028</b> in robotics and embodied AI.
+            <h2 data-i18n="phd.title">Looking for a PhD · Fall 2028</h2>
+            <p data-i18n="phd.p">I'm applying for <b>PhD positions starting in Fall 2028</b> in robotics and embodied AI.
               I'd love to hear from groups working on:</p>
             <ul class="wants">
-              <li><b>Seeing</b>: 3D / 4D reconstruction, Gaussian Splatting, dynamic scenes</li>
-              <li><b>Understanding</b>: world models, latent representations, self-supervised learning</li>
-              <li><b>Interacting</b>: humanoid control and human–object interaction in physics</li>
+              <li data-i18n="phd.see"><b>Seeing</b>: 3D / 4D reconstruction, Gaussian Splatting, dynamic scenes</li>
+              <li data-i18n="phd.und"><b>Understanding</b>: world models, latent representations, self-supervised learning</li>
+              <li data-i18n="phd.int"><b>Interacting</b>: humanoid control and human–object interaction in physics</li>
             </ul>
             <a class="btn btn-solid js-email" href="#collab" data-user="hongtao_xie" data-domain="brown.edu" data-subject="PhD opportunities (Fall 2028)" data-show>hongtao_xie [at] brown.edu</a>
-            <p class="small">I'm also always happy to collaborate on research in the meantime.</p>
+            <p class="small" data-i18n="phd.small">I'm also always happy to collaborate on research in the meantime.</p>
           </div>
         </section>
       </div>
 
       <section class="block edu-mobile">
         <div class="edu edu-main">
-          <h2>Education</h2>
+          <h2 data-i18n="edu.title">Education</h2>
           <div class="edu-item">
-            <b>Brown University</b>
-            <span>Sc.M. in Electrical and Computer Engineering</span>
-            <time>2026 – 2028 (expected)</time>
+            <b data-i18n="edu.brown">Brown University</b>
+            <span data-i18n="edu.brown.deg">Sc.M. in Electrical and Computer Engineering</span>
+            <time data-i18n="edu.brown.time">2026 – 2028 (expected)</time>
           </div>
           <div class="edu-item">
-            <b>Beijing Normal–Hong Kong Baptist University (BNBU)</b>
-            <span>B.S. (Honors) in Computer Science and Technology</span>
+            <b data-i18n="edu.bnbu">Beijing Normal–Hong Kong Baptist University (BNBU)</b>
+            <span data-i18n="edu.bnbu.deg">B.S. (Honors) in Computer Science and Technology</span>
             <time>2022 – 2026</time>
           </div>
         </div>
@@ -266,24 +273,24 @@
 
       <!-- ============ OFF STAGE ============ -->
       <section class="block">
-        <h2>Beyond research</h2>
+        <h2 data-i18n="beyond.title">Beyond research</h2>
         <div class="playground">
           <div class="bubbles" aria-hidden="true"></div>
           <div class="tile">
             <span class="px-icon">🎸🎹</span>
             <p class="px-title">MUSIC</p>
-            <p>I love playing guitar and piano.</p>
+            <p data-i18n="beyond.music">I love playing guitar and piano.</p>
           </div>
           <div class="tile">
             <img class="px-img" src="assets/pibbo.png" alt="Pibbo, a pixel sea otter" width="34" height="34">
             <p class="px-title">PIBBO</p>
-            <p>A tiny pixel-otter desktop pet for the Mac that I built. It barely uses any memory.
+            <p data-i18n="beyond.pibbo">A tiny pixel-otter desktop pet for the Mac that I built. It barely uses any memory.
               <a href="https://github.com/Eric031212/pibbos-tidepool" target="_blank" rel="noopener">Meet Pibbo →</a></p>
           </div>
           <div class="tile">
             <span class="px-icon">⚽🏸🏀</span>
             <p class="px-title">SPORTS</p>
-            <p>Football, badminton and basketball whenever I can.</p>
+            <p data-i18n="beyond.sports">Football, badminton and basketball whenever I can.</p>
           </div>
         </div>
       </section>
@@ -291,10 +298,11 @@
   </div>
 
   <footer class="footer">
-    <p>Made with <span class="heart">♥</span>, curiosity and a lot of coffee by Hongtao · © 2026</p>
-    <p class="updated">Last updated: December 2026</p>
+    <p data-i18n="footer.made">Made with <span class="heart">♥</span>, curiosity and a lot of coffee by Hongtao · © 2026</p>
+    <p class="updated" data-i18n="footer.updated">Last updated: December 2026</p>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

@@ -13,6 +13,29 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   blocks.forEach((b) => { b.classList.add("reveal"); io.observe(b); });
 }
 
+// Language switcher: English (in the HTML), 简体中文 and 繁體中文 (from i18n.js).
+// The choice is kept in localStorage; ?lang=zh-CN / zh-TW / en in the URL also works.
+const LANGS = { en: "en", "zh-CN": "zh-Hans", "zh-TW": "zh-Hant" };
+const CV_FILES = { en: "assets/Hongtao_Xie_CV.pdf", "zh-CN": "assets/Hongtao_Xie_CV_zh-CN.pdf", "zh-TW": "assets/Hongtao_Xie_CV_zh-TW.pdf" };
+const i18nEls = [...document.querySelectorAll("[data-i18n]")];
+const english = new Map(i18nEls.map((el) => [el, el.innerHTML]));
+const englishTitle = document.title;
+function setLang(lang) {
+  if (!LANGS[lang]) lang = "en";
+  const dict = (window.I18N || {})[lang] || {};
+  i18nEls.forEach((el) => { el.innerHTML = dict[el.dataset.i18n] ?? english.get(el); });
+  document.documentElement.lang = LANGS[lang];
+  document.title = dict["meta.title"] || englishTitle;
+  document.querySelectorAll("[data-cv]").forEach((a) => { a.href = CV_FILES[lang]; });
+  document.querySelectorAll(".lang-switch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+const urlLang = new URLSearchParams(location.search).get("lang");
+let savedLang = null;
+try { savedLang = localStorage.getItem("lang"); } catch (e) {}
+setLang(urlLang || savedLang || "en");
+document.querySelectorAll(".lang-switch button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
 // Assemble email links at runtime so the address is not plain text in the HTML.
 document.querySelectorAll(".js-email").forEach((a) => {
   const addr = `${a.dataset.user}@${a.dataset.domain}`;
